@@ -1,10 +1,10 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
-import { checkDbConnectivity } from './db/client';
-import { ensureOwnerFromEnv } from './db/bootstrap';
-import { authRoutes } from './routes/auth';
-import { adminRoutes } from './routes/admin';
-import { v1Routes } from './routes/v1';
+import { checkDbConnectivity } from './db/client.js';
+import { ensureOwnerFromEnv } from './db/bootstrap.js';
+import { authRoutes } from './routes/auth.js';
+import { adminRoutes } from './routes/admin.js';
+import { v1Routes } from './routes/v1.js';
 
 export const app = new Hono().basePath('/api');
 
