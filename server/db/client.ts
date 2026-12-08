@@ -3,6 +3,7 @@ import { drizzle as drizzleNeon } from 'drizzle-orm/neon-http';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import * as schema from './schema';
+import { sql } from 'drizzle-orm';
 
 export type DragoDb = ReturnType<typeof drizzlePglite<typeof schema>>;
 
@@ -58,7 +59,7 @@ export async function checkDbConnectivity(): Promise<{
 }> {
   const start = Date.now();
   const db = await getDb();
-  await db.select().from(schema.settings).limit(1);
+  await db.execute(sql`SELECT 1`);
   return {
     ok: true,
     driver: process.env.DATABASE_URL?.trim() ? 'neon' : 'pglite',
