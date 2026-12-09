@@ -3,8 +3,9 @@ import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { and, desc, eq, gt, isNull, ne, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { getDb } from '../db/client';
-import { ALL_ADMIN_PERMISSIONS } from '../db/bootstrap';
+
+import { getDb } from '../db/client.js';
+import { ALL_ADMIN_PERMISSIONS } from '../db/bootstrap.js';
 import {
   loginHistory,
   passwordResetTokens,
