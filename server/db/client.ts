@@ -2,7 +2,7 @@ import { neon } from '@neondatabase/serverless';
 import { drizzle as drizzleNeon } from 'drizzle-orm/neon-http';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
-import * as schema from './schema';
+import * as schema from './schema.js';
 import { sql } from 'drizzle-orm';
 
 export type DragoDb = ReturnType<typeof drizzlePglite<typeof schema>>;
